@@ -6,8 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Pistol357/TitleScene.unity
+    guid: d0644e230e76f2e4ebd147949898e8ad
+  - enabled: 1
+    path: Assets/Scenes/Pistol357/LobbyScene.unity
+    guid: 63e8f2e74e355fc41b939abc9058b5f2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
