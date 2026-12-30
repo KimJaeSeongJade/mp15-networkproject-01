@@ -463,7 +463,7 @@ MonoBehaviour:
   RotationMaxInterpolationTime: 0.1
   ScaleLerpSmoothing: 1
   ScaleMaxInterpolationTime: 0.1
-  AuthorityMode: 0
+  AuthorityMode: 1
   TickSyncChildren: 0
   UseUnreliableDeltas: 0
   SyncPositionX: 1
@@ -499,8 +499,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   _playerData: {fileID: 3773963261480170150}
-  _moveAction: {fileID: 4778217309598514698, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
-  _bombAction: {fileID: 2255445891210480469, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+  _moveInputAction: {fileID: 0}
+  _bombInputAction: {fileID: 0}
+  _bomb: {fileID: 0}
 --- !u!114 &3773963261480170150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -514,14 +515,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDataManager
   ShowTopMostFoldoutHeaderGroup: 1
-  _basePlayerSpeed: 3
-  _baseBombCount: 1
-  _baseBombPawer: 1
-  _itemPlayerSpeed: 0
-  _itemBombCount: 0
-  _itemBombPawer: 0
+  _playerSpeed: 0
+  _playerBombCount: 0
+  _playerBombPawer: 0
+  _canPlayerInstall: 0
   _playerCarryState: 0
   _playerLifeState: 0
+  _isHandFull: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
