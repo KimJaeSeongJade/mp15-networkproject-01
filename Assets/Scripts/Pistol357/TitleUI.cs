@@ -92,6 +92,7 @@ public class TitleUI : MonoBehaviour
         _auth = FirebaseAuth.DefaultInstance;
         BindAuthEvents();
         _statusText.text = "";
+        ShowAuthState();
         SetButtonInteractable(true);
     }
 
