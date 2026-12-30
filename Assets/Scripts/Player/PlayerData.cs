@@ -3,13 +3,16 @@ using UnityEngine;
 
 public class PlayerData : NetworkBehaviour
 {
-   public float _basePlayerSpeed;
-   public int _baseBombCount;
-   public int _baseBombPawer;
+   // 기본 능력치
+   private const float BASE_SPEED = 3;
+   private const int BASE_BOMB_COUNT = 1;
+   private const int BASE_BOMB_PAWER = 1;
 
-   public float _itemPlayerSpeed;
-   public int _itemBombCount;
-   public int _itemBombPawer;
+   public float _playerSpeed;
+   public int _playerBombCount;
+   public int _playerBombPawer;
+   
+   public bool _canInstallBomb;
    
    public CarryState _playerCarryState;
    public LifeState _playerLifeState;
@@ -20,5 +23,19 @@ public class PlayerData : NetworkBehaviour
    {
       _playerCarryState = CarryState.Grounded;
       _playerLifeState = LifeState.Normal;
+      
+      _playerSpeed = BASE_SPEED;
+      _playerBombCount = BASE_BOMB_COUNT;
+      _playerBombPawer = BASE_BOMB_PAWER;
+   }
+
+   private void Update()
+   {
+      CheckBombCount();
+   }
+
+   private void CheckBombCount()
+   {
+      if (_playerBombCount <= 0) _canInstallBomb = false;
    }
 }
