@@ -65,6 +65,10 @@ public class Carriable : NetworkBehaviour
         return TryChangeState(CarryState.Flying, CarryState.Grounded); 
     }
 
+    /// <summary>
+    /// 현재 상태가 fromState일 때만 toState로 변경하고 성공 여부를 반환. 호스트에서만 성공
+    /// 예시: 두 명이 같은 아이템을 동시에 들 때, 나중에 처리된 요청은 무시되어야 함
+    /// </summary>
     private bool TryChangeState(CarryState fromState, CarryState toState)
     {
         if (!IsServer) return false;
