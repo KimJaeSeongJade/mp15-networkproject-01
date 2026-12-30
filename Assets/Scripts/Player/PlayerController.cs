@@ -21,7 +21,7 @@ public class PlayerController : NetworkBehaviour
         if(!IsOwner) return;
         UnbindInputEvents();
     }
-
+    
     private void Update()
     {
         Movement();
@@ -29,9 +29,11 @@ public class PlayerController : NetworkBehaviour
 
     private void BindInputEvents()
     {
+        
         _moveAction.action.Enable();
         _bombAction.action.Enable();
         _moveAction.action.performed += ReadInput;
+        _moveAction.action.canceled += InputCanceled;
     }
 
     private void UnbindInputEvents()
@@ -39,18 +41,24 @@ public class PlayerController : NetworkBehaviour
         _moveAction.action.Disable();
         _bombAction.action.Disable();
         _moveAction.action.performed -= ReadInput;
+        _moveAction.action.canceled -= InputCanceled;
     }
     
-    private void ReadInput(InputAction.CallbackContext ctx)
-    {
-        _moveInput = ctx.ReadValue<Vector2>();
-    }
-
+    private void ReadInput(InputAction.CallbackContext ctx) => _moveInput = ctx.ReadValue<Vector2>();
+    private void InputCanceled(InputAction.CallbackContext ctx) => _moveInput = Vector2.zero;
+    
     private void Movement()
-    {
+    { 
         if(!IsOwner) return;
-        // 추가 조건들 : 생존 상태 정상 + 위치 상태 바닥
-        Vector3 direction = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
-        // transform.position += direction * _playerSpeed * Time.deltaTime;
+        if (PlayerDataManager.Instance._playerCarryState == CarryState.Grounded &&
+            PlayerDataManager.Instance._playerLifeState == LifeState.Normal)
+        {
+            // 효과 발동시 아래 식에 추가
+            float _playerSpeed = PlayerDataManager.Instance._basePlayerSpeed; 
+            Vector3 direction = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
+            transform.position += direction * _playerSpeed * Time.deltaTime;
+            
+            if(_moveInput != Vector2.zero) transform.rotation = Quaternion.LookRotation(direction);
+        }
     }
 }
