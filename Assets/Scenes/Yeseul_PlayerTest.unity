@@ -400,6 +400,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5246033425912359780, guid: 657c74dc5668c01458c5bc2a12ff1b18, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3773963261480170148}
+    - targetCorrespondingSourceObject: {fileID: 5246033425912359780, guid: 657c74dc5668c01458c5bc2a12ff1b18, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3773963261480170150}
+    - targetCorrespondingSourceObject: {fileID: 5246033425912359780, guid: 657c74dc5668c01458c5bc2a12ff1b18, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3773963261480170149}
   m_SourcePrefab: {fileID: 100100000, guid: 657c74dc5668c01458c5bc2a12ff1b18, type: 3}
 --- !u!1 &3773963261480170146 stripped
 GameObject:
@@ -479,6 +485,43 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &3773963261480170149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3773963261480170146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7155e8c4dfada9c499c215e2762266fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  ShowTopMostFoldoutHeaderGroup: 1
+  _playerData: {fileID: 3773963261480170150}
+  _moveAction: {fileID: 4778217309598514698, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+  _bombAction: {fileID: 2255445891210480469, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+--- !u!114 &3773963261480170150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3773963261480170146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fda93bf0c2047141bf68aa864f39f41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDataManager
+  ShowTopMostFoldoutHeaderGroup: 1
+  _basePlayerSpeed: 3
+  _baseBombCount: 1
+  _baseBombPawer: 1
+  _itemPlayerSpeed: 0
+  _itemBombCount: 0
+  _itemBombPawer: 0
+  _playerCarryState: 0
+  _playerLifeState: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

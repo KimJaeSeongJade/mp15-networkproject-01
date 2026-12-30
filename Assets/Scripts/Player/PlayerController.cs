@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : NetworkBehaviour
 {
+    [SerializeField] private PlayerData _playerData;
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _bombAction;
     
@@ -20,6 +21,7 @@ public class PlayerController : NetworkBehaviour
     {
         if(!IsOwner) return;
         UnbindInputEvents();
+        
     }
     
     private void Update()
@@ -29,7 +31,6 @@ public class PlayerController : NetworkBehaviour
 
     private void BindInputEvents()
     {
-        
         _moveAction.action.Enable();
         _bombAction.action.Enable();
         _moveAction.action.performed += ReadInput;
@@ -50,11 +51,10 @@ public class PlayerController : NetworkBehaviour
     private void Movement()
     { 
         if(!IsOwner) return;
-        if (PlayerDataManager.Instance._playerCarryState == CarryState.Grounded &&
-            PlayerDataManager.Instance._playerLifeState == LifeState.Normal)
+        if (_playerData._playerCarryState == CarryState.Grounded &&
+            _playerData._playerLifeState == LifeState.Normal)
         {
-            // 효과 발동시 아래 식에 추가
-            float _playerSpeed = PlayerDataManager.Instance._basePlayerSpeed; 
+            float _playerSpeed =_playerData._basePlayerSpeed + _playerData._itemPlayerSpeed; 
             Vector3 direction = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
             transform.position += direction * _playerSpeed * Time.deltaTime;
             
