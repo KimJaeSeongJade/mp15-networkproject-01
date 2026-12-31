@@ -7,13 +7,15 @@ using UnityEngine.Serialization;
 
 public class PlayerMovment : NetworkBehaviour
 {
-    [SerializeField] private PlayerData _playerData;
+    [SerializeField] private PlayerData _playerData; 
+    [SerializeField] private PlayerLife _playerLife;
+    [SerializeField] private Carriable _carryState;
     [SerializeField] private InputActionReference _moveInputAction;
     [SerializeField] private InputActionReference _bombInputAction;
     [SerializeField] private InputActionReference _InteractAction;
     [SerializeField] private NetworkObject _bomb;
-    [SerializeField] private PlayerLife _playerLife;
-    [SerializeField] private Carriable _carryState;
+    [SerializeField] private Vector3 _bombPos;
+   
     
     private Vector2 _moveInput;
 
@@ -36,7 +38,7 @@ public class PlayerMovment : NetworkBehaviour
         _moveInputAction.action.Enable();
         _moveInputAction.action.performed += ReadInput;
         _moveInputAction.action.canceled += StopInput;
-        _bombInputAction.action.performed += CallInstallBomb;
+        _bombInputAction.action.performed += CallInstall;
     }
 
     private void UnbindInputEvents()
@@ -45,7 +47,7 @@ public class PlayerMovment : NetworkBehaviour
         _bombInputAction.action.Disable();
         _moveInputAction.action.performed -= ReadInput;
         _moveInputAction.action.canceled -= StopInput;
-        _bombInputAction.action.performed -= CallInstallBomb;
+        _bombInputAction.action.performed -= CallInstall;
     }
     
     private void ReadInput(InputAction.CallbackContext ctx) => _moveInput = ctx.ReadValue<Vector2>();
@@ -74,19 +76,35 @@ public class PlayerMovment : NetworkBehaviour
     }
 
     //======================================================
+    private void CallInstall(InputAction.CallbackContext ctx)
+    {
+        if(!_playerData._canPlayerInstall) return;
+        BombEffect();
+        InstallBombRpc();
+    }
     
-    private void CallInstallBomb(InputAction.CallbackContext ctx)
+    // 서버를 통하지않고 각 클라이언트들에게 만들도록 지시.
+    [Rpc(SendTo.ClientsAndHost)]
+    private void InstallBombRpc()
     {
-        if(!IsOwner || !_playerData._canPlayerInstall) return;
-        // 호스트에 설치 요청 보내기
-        // 폭탄 설치 애니메이션 + 효과음 재생
-    }
+        /*if ( 해당 그리드칸에 폭탄이 있다면)
+        {
+            Debug.Log("Player Movment : 이미 다른 폭탄이 설치되어있습니다.");
+            return;
+        }*/
 
-    private void InstallBomb()
-    {
-        // 서버만 하기
-        // 해당칸에 폭탄이 있는지 여부 확인
-        // 요청한 클라이언트 위치에 폭탄 생성 + 스폰
-        // 설치가 되었다면 요청한 클라이언트 폭탄 개수 -1
+        NetworkObject tempBomb = Instantiate(_bomb, _bombPos, Quaternion.identity);
+       
+        // 폭탄 그리드 위치정보 전달 -> 이것도 각자 그리드 가지고있게하기로 함.
+        
+        if(!IsOwner) return;
+        _playerData._playerBombCount--;
     }
+    
+    private void BombEffect()
+    {
+        if(!IsOwner) return;
+        // 폭탄 설치 동작 애니메이션 + 효과음 재생
+    }
+    
 }
