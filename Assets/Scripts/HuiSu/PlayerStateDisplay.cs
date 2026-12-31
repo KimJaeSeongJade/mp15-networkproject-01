@@ -40,6 +40,12 @@ public class PlayerStateDisplay : NetworkBehaviour
         base.OnDestroy();   // 부모 클래스의 정리도 함께 실행
     }
  
+    private void CacheComponents()
+    {
+        _playerLife = GetComponent<PlayerLife>();
+        _material = GetComponent<MeshRenderer>().material;
+        _defaultColor = _material.color;
+    }
 
     private void BindPlayerLifeEvents()
     {
@@ -50,14 +56,6 @@ public class PlayerStateDisplay : NetworkBehaviour
     {
         _playerLife.StateChanged -= OnLifeStateChanged;
     }
-
-    private void CacheComponents()
-    {
-        _playerLife = GetComponent<PlayerLife>();
-        _material = GetComponent<MeshRenderer>().material;
-        _defaultColor = _material.color;
-    }
-    
     
     private void OnLifeStateChanged(LifeState fromState, LifeState toState)
     { 

@@ -11,6 +11,10 @@ public class PlayerLife : NetworkBehaviour
     // 기절한 시각, 호스트만 기록
     private double _stunStartTime;
     public LifeState State { get { return _state.Value; } }
+    /// <summary>
+    /// 연출, 기절상태의 이동,폭발 제약처럼 생존 상태에 반응하는 기능을
+    /// PlayerLife가 몰라도 되도록 이벤트로 분리
+    /// </summary>
     public event Action <LifeState, LifeState> StateChanged;
     
     public override void OnNetworkSpawn()
@@ -32,10 +36,10 @@ public class PlayerLife : NetworkBehaviour
     {
         _state.OnValueChanged -= OnStateChanged;
     }
-
+    
     private void OnStateChanged(LifeState fromState,  LifeState toState)
     {
-       StateChanged?.Invoke(fromState, toState);
+        StateChanged?.Invoke(fromState, toState);
     }
 
     public void Stun()

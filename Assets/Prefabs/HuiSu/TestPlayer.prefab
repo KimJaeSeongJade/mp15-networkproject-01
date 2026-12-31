@@ -166,6 +166,8 @@ GameObject:
   - component: {fileID: 3927334771921036978}
   - component: {fileID: 3009045327511095759}
   - component: {fileID: 5891246792395929310}
+  - component: {fileID: 4042912337718050961}
+  - component: {fileID: 7229687058741187011}
   m_Layer: 0
   m_Name: TestPlayer
   m_TagString: Untagged
@@ -282,7 +284,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3168940815
+  GlobalObjectIdHash: 2294508008
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -476,3 +478,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d717ace5620d9d840be8e6263c51af51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateDisplay
+  ShowTopMostFoldoutHeaderGroup: 1
+  _stunnedStateColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  _eliminatedStateColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &4042912337718050961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3550c0eda3740604ab518ee4a318eccf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellBlocker
+  _blockMovement: 0
+  _blockExplosion: 0
+--- !u!114 &7229687058741187011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df516a39c732e574bbf594d700869855, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBlockUpdater
+  ShowTopMostFoldoutHeaderGroup: 1
