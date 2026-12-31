@@ -131,6 +131,9 @@ GameObject:
   - component: {fileID: 3041538745289949747}
   - component: {fileID: 4767385170931857041}
   - component: {fileID: 1759942427382787685}
+  - component: {fileID: 3281570516835515195}
+  - component: {fileID: 1328797020071233621}
+  - component: {fileID: 7194138191414544031}
   m_Layer: 0
   m_Name: TestPlayer
   m_TagString: Untagged
@@ -340,3 +343,89 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHandTester
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &3281570516835515195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 1
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 0
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 0
+  SyncScaleX: 0
+  SyncScaleY: 0
+  SyncScaleZ: 0
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &1328797020071233621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fda93bf0c2047141bf68aa864f39f41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerData
+  ShowTopMostFoldoutHeaderGroup: 1
+  _playerLife: {fileID: 4008414841998492079}
+  _carryState: {fileID: 8544563338528049043}
+  _playerHand: {fileID: 4767385170931857041}
+  _playerSpeed: 2
+  _playerBombCount: 3
+  _playerBombPawer: 1
+  _canPlayerInstall: 0
+--- !u!114 &7194138191414544031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7155e8c4dfada9c499c215e2762266fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovment
+  ShowTopMostFoldoutHeaderGroup: 1
+  _playerData: {fileID: 1328797020071233621}
+  _moveInputAction: {fileID: 4778217309598514698, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+  _bombInputAction: {fileID: 2255445891210480469, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+  _InteractAction: {fileID: 0}
+  _bomb: {fileID: 0}
+  _playerLife: {fileID: 4008414841998492079}
+  _carryState: {fileID: 8544563338528049043}

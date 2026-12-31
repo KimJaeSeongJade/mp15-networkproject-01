@@ -7,11 +7,17 @@ using Unity.Netcode;
 public class PlayerLife : NetworkBehaviour
 {
     private NetworkVariable<LifeState> _state = new NetworkVariable<LifeState>(LifeState.Normal);
+    // 기절한 시각, 호스트만 기록
+    private double _stunStartTime;
     public LifeState State { get { return _state.Value; } }
     
     public void Stun()
     {
-        TryChangeState(LifeState.Stunned);
+        if (TryChangeState(LifeState.Stunned))
+        {
+            _stunStartTime = NetworkManager.ServerTime.Time;
+            Debug.Log($"PlayerLife: {OwnerClientId} - 기절한 시각: {_stunStartTime}");
+        }
     }
 
     public void Revive()
