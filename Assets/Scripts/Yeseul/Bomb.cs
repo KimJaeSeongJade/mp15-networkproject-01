@@ -63,7 +63,7 @@ public class Bomb : NetworkBehaviour, ICarriable, IExplodable
         PickUpRpc(picker);
     }
 
-    public void OnArrived(Vector3Int cell, NetworkObject mover)
+    public void OnArrived(Vector2Int cell, NetworkObject mover)
     {
     }
     
