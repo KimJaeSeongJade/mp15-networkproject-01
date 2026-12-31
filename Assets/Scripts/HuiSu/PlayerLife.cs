@@ -6,8 +6,8 @@ using Unity.Netcode;
 /// </summary>
 public class PlayerLife : NetworkBehaviour
 {
-    private NetworkVariable<LifeState> _lifeState = new NetworkVariable<LifeState>(LifeState.Normal);
-    public LifeState LifeState { get { return _lifeState.Value; } }
+    private NetworkVariable<LifeState> _state = new NetworkVariable<LifeState>(LifeState.Normal);
+    public LifeState State { get { return _state.Value; } }
     
     public void Stun()
     {
@@ -30,8 +30,8 @@ public class PlayerLife : NetworkBehaviour
     private bool TryChangeState(LifeState nextState)
     {
         if (!IsServer) return false;    // 상태 전환은 호스트에서만
-        if (!CanChangeState(_lifeState.Value, nextState)) return false;
-        _lifeState.Value = nextState;
+        if (!CanChangeState(_state.Value, nextState)) return false;
+        _state.Value = nextState;
         return true;
     }
 

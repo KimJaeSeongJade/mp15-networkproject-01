@@ -50,6 +50,6 @@ public class PlayerLifeTester : NetworkBehaviour
 
     private void LogState()
     {
-        Debug.Log($"PlayerLifeTester: {OwnerClientId}의 현재상태 - [{_PlayerLife.LifeState}]");
+        Debug.Log($"PlayerLifeTester: {OwnerClientId}의 현재상태 - [{_PlayerLife.State}]");
     }
 }
