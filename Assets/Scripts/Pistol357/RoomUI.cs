@@ -123,7 +123,7 @@ public class RoomUI : MonoBehaviour
         try
         {
             await LockSessionAsync();
-            // _gameStarter.GameStart();
+            GameManager.Instance.GameStart();
         }
         catch (SessionException e)
         {
