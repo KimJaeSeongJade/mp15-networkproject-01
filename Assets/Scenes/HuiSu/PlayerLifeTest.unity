@@ -391,6 +391,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2823272687417179348, guid: 092a59945f8df63458e7676aab48b68e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3363706884887812959, guid: 092a59945f8df63458e7676aab48b68e, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -567,6 +571,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1746982327163856827, guid: 641928aa135fd624e8cc37a7b29c8321, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3829946093369918493, guid: 641928aa135fd624e8cc37a7b29c8321, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6128913924020417412, guid: 641928aa135fd624e8cc37a7b29c8321, type: 3}

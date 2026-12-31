@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using Unity.Netcode;
 
 /// <summary>
@@ -7,11 +8,47 @@ using Unity.Netcode;
 public class PlayerLife : NetworkBehaviour
 {
     private NetworkVariable<LifeState> _state = new NetworkVariable<LifeState>(LifeState.Normal);
+    // 기절한 시각, 호스트만 기록
+    private double _stunStartTime;
     public LifeState State { get { return _state.Value; } }
+    /// <summary>
+    /// 연출, 기절상태의 이동,폭발 제약처럼 생존 상태에 반응하는 기능을
+    /// PlayerLife가 몰라도 되도록 이벤트로 분리
+    /// </summary>
+    public event Action <LifeState, LifeState> StateChanged;
     
+    public override void OnNetworkSpawn()
+    {
+        BindNetworkStateEvents();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        UnbindNetworkStateEvents();
+    }
+    
+    private void BindNetworkStateEvents()
+    {
+        _state.OnValueChanged += OnStateChanged;
+    }
+
+    private void UnbindNetworkStateEvents()
+    {
+        _state.OnValueChanged -= OnStateChanged;
+    }
+    
+    private void OnStateChanged(LifeState fromState,  LifeState toState)
+    {
+        StateChanged?.Invoke(fromState, toState);
+    }
+
     public void Stun()
     {
-        TryChangeState(LifeState.Stunned);
+        if (TryChangeState(LifeState.Stunned))
+        {
+            _stunStartTime = NetworkManager.ServerTime.Time;
+            Debug.Log($"PlayerLife: {OwnerClientId} - 기절한 시각: {_stunStartTime}");
+        }
     }
 
     public void Revive()

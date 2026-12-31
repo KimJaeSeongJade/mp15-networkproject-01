@@ -22,18 +22,18 @@ public class PlayerLifeTester : NetworkBehaviour
 
     private void ReadInput()
     {
-        if (Keyboard.current.aKey.wasPressedThisFrame)
+        if (Keyboard.current.jKey.wasPressedThisFrame)
         {
             LogState();
         }
 
-        if (Keyboard.current.sKey.wasPressedThisFrame)
+        if (Keyboard.current.kKey.wasPressedThisFrame)
         {
             _PlayerLife.Stun();
             LogState();
         }
 
-        if (Keyboard.current.dKey.wasPressedThisFrame)
+        if (Keyboard.current.lKey.wasPressedThisFrame)
         {
             if (!IsServer) return;
             _PlayerLife.Revive();
