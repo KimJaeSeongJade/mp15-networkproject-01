@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5835528686967032823
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 291184562832541934}
+  m_Layer: 0
+  m_Name: BombPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &291184562832541934
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5835528686967032823}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.511, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2503137959141323116}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6826914773390775587
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,16 +155,16 @@ GameObject:
   - component: {fileID: 7592073960338993231}
   - component: {fileID: 2266222006253752123}
   - component: {fileID: 7675048609403463900}
-  - component: {fileID: 5425599377539552230}
+  - component: {fileID: 7348618150940642002}
   - component: {fileID: 4008414841998492079}
   - component: {fileID: -4251485371731550421}
   - component: {fileID: 8544563338528049043}
   - component: {fileID: 3041538745289949747}
   - component: {fileID: 4767385170931857041}
   - component: {fileID: 1759942427382787685}
-  - component: {fileID: 3281570516835515195}
-  - component: {fileID: 1328797020071233621}
-  - component: {fileID: 7194138191414544031}
+  - component: {fileID: 5234708934493252404}
+  - component: {fileID: 3927334771921036978}
+  - component: {fileID: 3009045327511095759}
   - component: {fileID: 5891246792395929310}
   m_Layer: 0
   m_Name: TestPlayer
@@ -156,6 +187,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8520797600941688245}
+  - {fileID: 291184562832541934}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7592073960338993231
@@ -238,7 +270,7 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5425599377539552230
+--- !u!114 &7348618150940642002
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -250,7 +282,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1701270135
+  GlobalObjectIdHash: 3168940815
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -344,7 +376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHandTester
   ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &3281570516835515195
+--- !u!114 &5234708934493252404
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -390,7 +422,7 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
---- !u!114 &1328797020071233621
+--- !u!114 &3927334771921036978
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -406,11 +438,12 @@ MonoBehaviour:
   _playerLife: {fileID: 4008414841998492079}
   _carryState: {fileID: 8544563338528049043}
   _playerHand: {fileID: 4767385170931857041}
-  _playerSpeed: 2
-  _playerBombCount: 3
-  _playerBombPawer: 1
+  _playerSpeed: 0
+  _playerBombCount: 0
+  _playerBombPawer: 0
   _canPlayerInstall: 0
---- !u!114 &7194138191414544031
+  _haveGloves: 0
+--- !u!114 &3009045327511095759
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -421,15 +454,16 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7155e8c4dfada9c499c215e2762266fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovment
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
-  _playerData: {fileID: 1328797020071233621}
-  _moveInputAction: {fileID: 4778217309598514698, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
-  _bombInputAction: {fileID: 2255445891210480469, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
-  _InteractAction: {fileID: 0}
-  _bomb: {fileID: 0}
+  _playerData: {fileID: 3927334771921036978}
   _playerLife: {fileID: 4008414841998492079}
   _carryState: {fileID: 8544563338528049043}
+  _moveInputAction: {fileID: 4778217309598514698, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+  _bombInputAction: {fileID: 2255445891210480469, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+  _InteractAction: {fileID: -6852809645578004474, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
+  _bomb: {fileID: 2870948722939506418, guid: 7a5d1cc618b5102468cf6108c9eae809, type: 3}
+  _bombPos: {fileID: 291184562832541934}
 --- !u!114 &5891246792395929310
 MonoBehaviour:
   m_ObjectHideFlags: 0
