@@ -10,6 +10,7 @@ public class PlayerMovment : NetworkBehaviour
     [SerializeField] private PlayerData _playerData;
     [SerializeField] private InputActionReference _moveInputAction;
     [SerializeField] private InputActionReference _bombInputAction;
+    [SerializeField] private InputActionReference _InteractAction;
     [SerializeField] private NetworkObject _bomb;
     
     private Vector2 _moveInput;
@@ -54,8 +55,8 @@ public class PlayerMovment : NetworkBehaviour
     private void Movement()
     { 
         if(!IsOwner) return;
-        if (_playerData._playerCarryState != CarryState.Grounded ||
-            _playerData._playerLifeState != LifeState.Normal) return;
+        /*if (_playerData._playerCarryState != CarryState.Grounded ||
+            _playerData._playerLifeState != LifeState.Normal) return;*/
         
             Vector3 direction = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
             transform.position += direction * _playerData._playerSpeed * Time.deltaTime;
