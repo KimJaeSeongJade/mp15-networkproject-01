@@ -5,22 +5,25 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
-public class PlayerMovment : NetworkBehaviour
+public class PlayerController : NetworkBehaviour
 {
-    [SerializeField] private PlayerData _playerData;
+    [SerializeField] private PlayerData _playerData; 
+    [SerializeField] private PlayerLife _playerLife;
+    [SerializeField] private Carriable _carryState;
     [SerializeField] private InputActionReference _moveInputAction;
     [SerializeField] private InputActionReference _bombInputAction;
     [SerializeField] private InputActionReference _InteractAction;
     [SerializeField] private NetworkObject _bomb;
-    [SerializeField] private PlayerLife _playerLife;
-    [SerializeField] private Carriable _carryState;
+    [SerializeField] private Transform _bombPos;
     
     private Vector2 _moveInput;
+    private NetworkObject _Client;
 
     public override void OnNetworkSpawn()
     {
         if(!IsOwner) return;
         BindInputEvents();
+        _Client = NetworkObject;
     }
     public override void OnNetworkDespawn()
     {
@@ -33,10 +36,10 @@ public class PlayerMovment : NetworkBehaviour
     private void BindInputEvents()
     {
         _moveInputAction.action.Enable();
-        _moveInputAction.action.Enable();
+        _bombInputAction.action.Enable();
         _moveInputAction.action.performed += ReadInput;
         _moveInputAction.action.canceled += StopInput;
-        _bombInputAction.action.performed += CallInstallBomb;
+        _bombInputAction.action.performed += CallInstall;
     }
 
     private void UnbindInputEvents()
@@ -45,7 +48,7 @@ public class PlayerMovment : NetworkBehaviour
         _bombInputAction.action.Disable();
         _moveInputAction.action.performed -= ReadInput;
         _moveInputAction.action.canceled -= StopInput;
-        _bombInputAction.action.performed -= CallInstallBomb;
+        _bombInputAction.action.performed -= CallInstall;
     }
     
     private void ReadInput(InputAction.CallbackContext ctx) => _moveInput = ctx.ReadValue<Vector2>();
@@ -68,25 +71,42 @@ public class PlayerMovment : NetworkBehaviour
 
     private void PlayerPosToGrid()
     {
-        // 플레이어의 현재 위치값 호스트에 보고
+        // 플레이어의 현재 위치값 모든 클라이언트에 보고
         // 이동을 원할 때 플레이어 현재 위치 + 이동방향에 장애물이 있는지 판별
         // 장애물 있을시 이동 막힘 구현
     }
 
     //======================================================
-    
-    private void CallInstallBomb(InputAction.CallbackContext ctx)
+    private void CallInstall(InputAction.CallbackContext ctx)
     {
-        if(!IsOwner || !_playerData._canPlayerInstall) return;
-        // 호스트에 설치 요청 보내기
-        // 폭탄 설치 애니메이션 + 효과음 재생
+        if(!_playerData._canPlayerInstall) return;
+        BombEffect();
+        InstallBombRpc();
     }
-
-    private void InstallBomb()
+    
+    [Rpc(SendTo.ClientsAndHost)]
+    private void InstallBombRpc()
     {
-        // 서버만 하기
-        // 해당칸에 폭탄이 있는지 여부 확인
-        // 요청한 클라이언트 위치에 폭탄 생성 + 스폰
-        // 설치가 되었다면 요청한 클라이언트 폭탄 개수 -1
+        /*if ( 해당 그리드칸에 폭탄이 있다면)
+        {
+            Debug.Log("Player Movment : 이미 다른 폭탄이 설치되어있습니다.");
+            return;
+        }*/
+
+        NetworkObject tempBomb = Instantiate(_bomb, _bombPos.position, Quaternion.identity);
+        Bomb temp = tempBomb.GetComponent<Bomb>();
+        temp._lastPicker = _Client;
+        temp._bombPawer = _playerData._playerBombPawer;
+        
+        // 폭탄 그리드 위치정보 전달 -> 이것도 각자 그리드 가지고있게하기로 함.
+        
+        if(!IsOwner) return;
+        _playerData._playerBombCount--;
+    }
+    
+    private void BombEffect()
+    {
+        if(!IsOwner) return;
+        // 폭탄 설치 동작 애니메이션 + 효과음 재생
     }
 }
