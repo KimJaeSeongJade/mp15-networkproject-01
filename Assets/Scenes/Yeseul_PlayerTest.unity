@@ -119,6 +119,39 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &1532776584 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4767385170931857041, guid: 739401d201b88c54bb11ed1e7a6e60c2, type: 3}
+  m_PrefabInstance: {fileID: 3773963261480170145}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3773963261480170146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e092025ff23e64e919181157223c04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHand
+--- !u!114 &1532776585 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8544563338528049043, guid: 739401d201b88c54bb11ed1e7a6e60c2, type: 3}
+  m_PrefabInstance: {fileID: 3773963261480170145}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3773963261480170146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee69d12349fc80948859ec692b95f53b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Carriable
+--- !u!114 &1532776586 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4008414841998492079, guid: 739401d201b88c54bb11ed1e7a6e60c2, type: 3}
+  m_PrefabInstance: {fileID: 3773963261480170145}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3773963261480170146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d5a46e0ad9a9540998f9c31545e72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLife
 --- !u!1 &1767125280
 GameObject:
   m_ObjectHideFlags: 0
@@ -388,7 +421,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7540708689297144372, guid: 739401d201b88c54bb11ed1e7a6e60c2, type: 3}
       propertyPath: m_Name
-      value: TestPlayer (1)
+      value: TestPlayer
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -502,7 +535,9 @@ MonoBehaviour:
   _moveInputAction: {fileID: 4778217309598514698, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
   _bombInputAction: {fileID: 2255445891210480469, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
   _InteractAction: {fileID: -6852809645578004474, guid: baddf47cc3ec4684ba92fde1abe36c5d, type: 3}
-  _bomb: {fileID: 0}
+  _bomb: {fileID: 2870948722939506418, guid: 7a5d1cc618b5102468cf6108c9eae809, type: 3}
+  _playerLife: {fileID: 1532776586}
+  _carryState: {fileID: 1532776585}
 --- !u!114 &3773963261480170150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -516,12 +551,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDataManager
   ShowTopMostFoldoutHeaderGroup: 1
-  PlayerLife: {fileID: 0}
+  _playerLife: {fileID: 1532776586}
+  _carryState: {fileID: 1532776585}
+  _playerHand: {fileID: 1532776584}
   _playerSpeed: 0
   _playerBombCount: 0
   _playerBombPawer: 0
   _canPlayerInstall: 0
-  _isHandFull: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
