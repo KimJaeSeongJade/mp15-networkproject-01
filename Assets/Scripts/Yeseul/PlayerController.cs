@@ -18,7 +18,7 @@ public class PlayerController : NetworkBehaviour
     
     private Vector2 _moveInput;
     private NetworkObject _Client;
-
+    
     public override void OnNetworkSpawn()
     {
         if(!IsOwner) return;
@@ -63,10 +63,10 @@ public class PlayerController : NetworkBehaviour
         if (_carryState.State != CarryState.Grounded ||
             _playerLife.State != LifeState.Normal) return;
         
-            Vector3 direction = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
-            transform.position += direction * _playerData._playerSpeed * Time.deltaTime;
+        Vector3 direction = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
+        transform.position += direction * _playerData._playerSpeed * Time.deltaTime;
             
-            if(_moveInput != Vector2.zero) transform.rotation = Quaternion.LookRotation(direction);
+        if(_moveInput != Vector2.zero) transform.rotation = Quaternion.LookRotation(direction);
     }
 
     private void PlayerPosToGrid()
@@ -93,10 +93,12 @@ public class PlayerController : NetworkBehaviour
             return;
         }*/
 
+        // 폭탄 생성 위치 나중에 변경 -> 플레이어 위치 그리드 내 포지션으로
         NetworkObject tempBomb = Instantiate(_bomb, _bombPos.position, Quaternion.identity);
         Bomb temp = tempBomb.GetComponent<Bomb>();
-        temp._lastPicker = _Client;
+        temp._lastHandler = _Client;
         temp._bombPawer = _playerData._playerBombPawer;
+        temp._makerPlayer = _Client;
         
         // 폭탄 그리드 위치정보 전달 -> 이것도 각자 그리드 가지고있게하기로 함.
         
