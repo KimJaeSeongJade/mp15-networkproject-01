@@ -2,15 +2,17 @@ using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
-public class Bomb : NetworkBehaviour, ICarriable
+public class Bomb : NetworkBehaviour, ICarriable, IExplodable
 {
     [SerializeField] private Carriable _carryState;
     [SerializeField] private float _lifeTime;
     
-    private bool _bombTimeOut;
+    public bool _bombTimeOut;
     public int _bombPawer;
-    public NetworkObject _lastPicker;
+    public NetworkObject _lastHandler;
+    public NetworkObject _makerPlayer;
 
+    
     private void OnEnable()
     {
         if(!IsServer) return;
@@ -30,36 +32,51 @@ public class Bomb : NetworkBehaviour, ICarriable
     
     private void Explosion()
     {
+        if (_bombTimeOut && _carryState.State == CarryState.Carried)
+        {
+            // 바닥에 떨어뜨리기
+        }
+
         if(!_bombTimeOut || _carryState.State != CarryState.Grounded) return;
+        
+        Debug.Log("Bomb : 폭발");
+        _makerPlayer.GetComponent<PlayerData>()._playerBombCount++;
+        
         // 폭발 줄기따라 폭발하는 이펙트 
-        // 폭탄 그리드 내 삭제 
-        // 폭탄에 닿는 블록들 그리드 내 삭제
+        // 폭탄 그리드 내 삭제 + 오브젝트 삭제
+        // 폭탄에 닿는 블록들 수집 -> OnExploded  호출
+        // 플레이어 처치시 마지막으로 닿은 사람 점수 올리기 -> 이건 어디에서?
     }
 
-    // 폭탄이 폭탄에 닿았을 때
-    
     //==============================================================================
 
     public bool CanBePickedUp(NetworkObject picker)
     {
         picker.TryGetComponent(out PlayerData playerData);
-        if (playerData._haveGloves && _carryState.State == CarryState.Grounded) return true;
+        if (playerData._haveGloves && _carryState.State == CarryState.Grounded && !_bombTimeOut) return true;
         
         return false;
     }
 
     public void OnPickedUp(NetworkObject picker)
     {
-        _lastPicker = picker; // 이 정보를 어떻게 모두에게 전달하지?
+        PickUpRpc(picker);
     }
 
     public void OnArrived(Vector3Int cell, NetworkObject mover)
     {
     }
-
-    /*[Rpc(SendTo.ClientsAndHost)]
-    private void PickUpRpc(NetworkObject picker)
+    
+    public void OnExploded(NetworkObject lastHandler)
     {
-        _lastPicker = picker;
-    }*/
+        CanExplosionRpc();
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PickUpRpc(NetworkObjectReference ojRef)
+    {
+        if(!ojRef.TryGet(out NetworkObject picker)) return;
+        _lastHandler = picker;
+    }
+   
 }
