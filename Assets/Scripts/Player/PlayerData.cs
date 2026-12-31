@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerData : NetworkBehaviour
 {
+   [SerializeField] private PlayerLife PlayerLife;
+   
    // 기본 능력치
    private const float BASE_SPEED = 3;
    private const int BASE_BOMB_COUNT = 1;
@@ -14,9 +16,6 @@ public class PlayerData : NetworkBehaviour
    public int _playerBombPawer;
    
    public bool _canPlayerInstall;
-   
-   public CarryState _playerCarryState;
-   public LifeState _playerLifeState;
 
    // F는 비어있음 T는 들고있음.
    public bool _isHandFull;
@@ -25,9 +24,6 @@ public class PlayerData : NetworkBehaviour
 
    private void InitPlayerData()
    {
-      _playerCarryState = CarryState.Grounded;
-      _playerLifeState = LifeState.Normal;
-      
       _playerSpeed = BASE_SPEED;
       _playerBombCount = BASE_BOMB_COUNT;
       _playerBombPawer = BASE_BOMB_PAWER;
@@ -41,7 +37,15 @@ public class PlayerData : NetworkBehaviour
    private void CheckPlayerInstall()
    {
       // 설치 폭탄 수량 확인 / 생존 상태 / 위치 상태 / 빈손인지 체크함.
-      if (_playerBombCount > 0 && _playerLifeState == LifeState.Normal && _playerCarryState == CarryState.Grounded && !_isHandFull)
+      /*if (_playerBombCount > 0 && PlayerLife.LifeState == LifeState.Normal && _playerCarryState == CarryState.Grounded && !_isHandFull)
+      {
+         _canPlayerInstall = true;
+      }
+      else
+      {
+         _canPlayerInstall = false;
+      }*/
+      if (_playerBombCount > 0 && PlayerLife.LifeState == LifeState.Normal && !_isHandFull)
       {
          _canPlayerInstall = true;
       }
