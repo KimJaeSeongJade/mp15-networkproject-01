@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
-public class PlayerMovment : NetworkBehaviour
+public class PlayerController : NetworkBehaviour
 {
     [SerializeField] private PlayerData _playerData; 
     [SerializeField] private PlayerLife _playerLife;
