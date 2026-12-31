@@ -10,7 +10,10 @@ public class PlayerMovment : NetworkBehaviour
     [SerializeField] private PlayerData _playerData;
     [SerializeField] private InputActionReference _moveInputAction;
     [SerializeField] private InputActionReference _bombInputAction;
+    [SerializeField] private InputActionReference _InteractAction;
     [SerializeField] private NetworkObject _bomb;
+    [SerializeField] private PlayerLife _playerLife;
+    [SerializeField] private Carriable _carryState;
     
     private Vector2 _moveInput;
 
@@ -54,8 +57,8 @@ public class PlayerMovment : NetworkBehaviour
     private void Movement()
     { 
         if(!IsOwner) return;
-        if (_playerData._playerCarryState != CarryState.Grounded ||
-            _playerData._playerLifeState != LifeState.Normal) return;
+        if (_carryState.State != CarryState.Grounded ||
+            _playerLife.State != LifeState.Normal) return;
         
             Vector3 direction = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
             transform.position += direction * _playerData._playerSpeed * Time.deltaTime;
@@ -86,5 +89,4 @@ public class PlayerMovment : NetworkBehaviour
         // 요청한 클라이언트 위치에 폭탄 생성 + 스폰
         // 설치가 되었다면 요청한 클라이언트 폭탄 개수 -1
     }
-
 }
