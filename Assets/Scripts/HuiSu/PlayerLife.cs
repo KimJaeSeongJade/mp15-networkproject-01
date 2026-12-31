@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using Unity.Netcode;
 
 /// <summary>
@@ -10,7 +11,33 @@ public class PlayerLife : NetworkBehaviour
     // 기절한 시각, 호스트만 기록
     private double _stunStartTime;
     public LifeState State { get { return _state.Value; } }
+    public event Action <LifeState, LifeState> StateChanged;
     
+    public override void OnNetworkSpawn()
+    {
+        BindNetworkStateEvents();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        UnbindNetworkStateEvents();
+    }
+    
+    private void BindNetworkStateEvents()
+    {
+        _state.OnValueChanged += OnStateChanged;
+    }
+
+    private void UnbindNetworkStateEvents()
+    {
+        _state.OnValueChanged -= OnStateChanged;
+    }
+
+    private void OnStateChanged(LifeState fromState,  LifeState toState)
+    {
+       StateChanged?.Invoke(fromState, toState);
+    }
+
     public void Stun()
     {
         if (TryChangeState(LifeState.Stunned))
