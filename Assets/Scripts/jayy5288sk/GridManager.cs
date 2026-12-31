@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -36,6 +37,44 @@ public class GridManager : MonoBehaviour
                && cell.x < _mapSize.x
                && cell.y >=0
                && cell.y < _mapSize.y;
+    }
+
+    // 해당 칸에 오브젝트 등록. ex) 상자 스폰, 플레이어 칸 진입 
+    public void AddCell(GameObject target, Vector2Int eachCell)
+    {
+        // 칸 Dictionary에 없으면 새로 만들기
+        if (!_cells.TryGetValue(eachCell, out List<GameObject> listObjects))
+        {
+            listObjects = new List<GameObject>();
+            _cells.Add(eachCell, listObjects);
+        }
+        
+        // 같은 오브젝트가 두 번 등록이 안되도록 하기
+        if (!listObjects.Contains(target))
+        {
+            listObjects.Add(target);
+        }
+    }
+
+    // 해당 칸의 오브젝트 제거 ex) 상자 부술 때, 플레이어 칸 이탈
+    public void RemoveCell(GameObject target, Vector2Int eachCell)
+    {
+        // 해당 칸 Dictionary에 오브젝트가 있으면 제거
+        if (_cells.TryGetValue(eachCell, out List<GameObject> listObjects))
+        {
+            listObjects.Remove(target);
+        }
+    }
+
+    // 해당 칸에 오브젝트가 있는지 읽어 오기(읽기 전용). ex) 폭발에 맞는 대상을 찾기 용도
+    public IReadOnlyList<GameObject> GetContainedObject(Vector2Int cell)
+    {
+        if (_cells.TryGetValue(cell, out List<GameObject> listObjects))
+        {
+            return listObjects;
+        }
+        
+        return Array.Empty<GameObject>(); // 없으면 빈 목록 제시
     }
     
     private void Init()

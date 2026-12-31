@@ -14,6 +14,13 @@ public class GridTest : MonoBehaviour
             return;
         }
         
+        GridManager.Instance.RemoveCell(gameObject, _lastCell);
+        GridManager.Instance.AddCell(gameObject, cell);
+
+        Debug.Log($"이전 칸 {GridManager.Instance.GetContainedObject(_lastCell).Count}개 " +
+                  $"/ 새 칸 {GridManager.Instance.GetContainedObject(cell).Count}개");
+
+        
         _lastCell = cell;
         
         Vector3 center = GridManager.Instance.CellToWorld(cell);
