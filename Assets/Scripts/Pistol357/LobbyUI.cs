@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using Unity.Netcode;
@@ -21,16 +22,29 @@ public class LobbyUI : MonoBehaviour
     [SerializeField] private Button _refreshButton;
     [SerializeField] private Button _joinButton;
     [SerializeField] private Button _roomButtonPrefab;
+    [SerializeField] private List<Button> _roomButtons;
 
     [Header("Room Panel")]
-    [SerializeField] private RoomPanel _roomPanel;
+    [SerializeField] private RoomUI _roomUI;
 
     private ISession _session;
 
     // ------------------------------
-    private void OnEnable() => BindButtonEvents();
-    private void Start() => BindNetworkEvents();
-    private void OnDisable() => UnbindButtonEvents();
+    private void OnEnable()
+    {
+        BindButtonEvents();
+        BindRoomPanelEvents();
+    }
+    private void Start()
+    {
+        BindNetworkEvents();
+        RestoreRoom();
+    }
+    private void OnDisable()
+    {
+        UnbindButtonEvents();
+        UnbindRoomPanelEvents();
+    }
     private void OnDestroy() => UnbindNetworkEvents();
     // ------------------------------
 
@@ -38,12 +52,24 @@ public class LobbyUI : MonoBehaviour
     {
         _createButton.onClick.AddListener(OnCreateButtonClicked);
         _refreshButton.onClick.AddListener(OnRefreshButtonClicked);
+        _joinButton.onClick.AddListener(OnJoinButtonClicked);
     }
 
     private void UnbindButtonEvents()
     {
         _createButton.onClick.RemoveListener(OnCreateButtonClicked);
         _refreshButton.onClick.RemoveListener(OnRefreshButtonClicked);
+        _joinButton.onClick.RemoveListener(OnJoinButtonClicked);
+    }
+
+    private void BindRoomPanelEvents()
+    {
+        _roomUI.OnLeft += HandleRoomLeft;
+    }
+
+    private void UnbindRoomPanelEvents()
+    {
+        _roomUI.OnLeft -= HandleRoomLeft;
     }
 
     private void BindNetworkEvents()
@@ -69,7 +95,7 @@ public class LobbyUI : MonoBehaviour
             await SignInAsync();
             _session = await CreateSessionAsync(roomName);
             ShowRoomPanel();
-            HideSessionPanel();
+            HideLobbyPanel();
         }
         catch (ServicesInitializationException e)
         {
@@ -99,7 +125,7 @@ public class LobbyUI : MonoBehaviour
         {
             await SignInAsync();
             IList<ISessionInfo> sessions = await QuerySessionAsync();
-            ShowSessionList(sessions);
+            ShowRoomList(sessions);
         }
         catch (ServicesInitializationException e)
         {
@@ -117,6 +143,39 @@ public class LobbyUI : MonoBehaviour
         SetButtonsInteractable(true);
     }
 
+    private async void OnJoinButtonClicked()
+    {
+        if (!TryReadRoomCode(out string roomCode)) return;
+
+        SetButtonsInteractable(false);
+
+        try
+        {
+            await SignInAsync();
+            _session = await MultiplayerService.Instance.JoinSessionByCodeAsync(roomCode);
+            ShowRoomPanel();
+            HideLobbyPanel();
+        }
+        catch (ServicesInitializationException e)
+        {
+            Debug.LogError($"LobbyUI : 서비스 초기화 실패 - {e.Message}");
+
+            SetButtonsInteractable(true);
+        }
+        catch (SessionException e)
+        {
+            Debug.LogError($"LobbyUI : 방 참가 실패 - {e.Error} / {e.Message}");
+
+            SetButtonsInteractable(true);
+        }
+        catch (RequestFailedException e)
+        {
+            Debug.LogError($"LobbyUI : 로그인 실패 - {e.Message}");
+
+            SetButtonsInteractable(true);
+        }
+    }
+
     private async void OnRoomButtonClicked(string sessionId)
     {
         SetButtonsInteractable(false);
@@ -125,7 +184,7 @@ public class LobbyUI : MonoBehaviour
         {
             _session = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId);
             ShowRoomPanel();
-            HideSessionPanel();
+            HideLobbyPanel();
         }
         catch (SessionException e)
         {
@@ -142,6 +201,16 @@ public class LobbyUI : MonoBehaviour
         if (!string.IsNullOrEmpty(roomName)) return true;
 
         Debug.LogWarning($"LobbyUI : 방 이름을 입력하세요");
+        return false;
+    }
+
+    private bool TryReadRoomCode(out string roomCode)
+    {
+        roomCode = _roomCodeInput.text.Trim();
+
+        if (!string.IsNullOrEmpty(roomCode)) return true;
+
+        Debug.LogWarning($"LobbyUI : 방 코드를 입력하세요");
         return false;
     }
 
@@ -174,7 +243,6 @@ public class LobbyUI : MonoBehaviour
     private async Task<IList<ISessionInfo>> QuerySessionAsync()
     {
         QuerySessionsOptions options = new();
-        // options.Count = _listSize;
         FilterOption filter = new(FilterField.IsLocked, "false", FilterOperation.Equal);
         options.FilterOptions.Add(filter);
 
@@ -183,7 +251,7 @@ public class LobbyUI : MonoBehaviour
         return results.Sessions;
     }
 
-    private void ShowSessionList(IList<ISessionInfo> sessions)
+    private void ShowRoomList(IList<ISessionInfo> sessions)
     {
         if (_roomList.childCount > 0)
         {
@@ -193,10 +261,12 @@ public class LobbyUI : MonoBehaviour
             }
         }
 
+        _roomButtons.Clear();
         for (int i = 0; i < sessions.Count; i++)
         {
             Button roomButton = Instantiate(_roomButtonPrefab, _roomList);
             SetRoomButton(roomButton, sessions[i]);
+            _roomButtons.Add(roomButton);
         }
     }
 
@@ -212,10 +282,15 @@ public class LobbyUI : MonoBehaviour
 
     private void ShowRoomPanel()
     {
-        _roomPanel.Open(_session);
+        _roomUI.Open(_session);
     }
 
-    private void HideSessionPanel()
+    private void ShowLobbyPanel()
+    {
+        _lobbyPanel.SetActive(true);
+    }
+
+    private void HideLobbyPanel()
     {
         SetButtonsInteractable(true);
         _lobbyPanel.SetActive(false);
@@ -223,13 +298,38 @@ public class LobbyUI : MonoBehaviour
 
     private void HandleConnectionEvent(NetworkManager networkManager, ConnectionEventData eventData)
     {
-        Debug.Log($"SessionUI : {eventData.EventType}, 클라이언트 {eventData.ClientId}");
+        Debug.Log($"LobbyUI : {eventData.EventType}, 클라이언트 {eventData.ClientId}");
     }
 
-    private void SetButtonsInteractable(bool interactable)
+    private void SetButtonsInteractable(bool isInteractable)
     {
-        _createButton.interactable = interactable;
-        _refreshButton.interactable = interactable;
-        _joinButton.interactable = interactable;
+        _createButton.interactable = isInteractable;
+        _refreshButton.interactable = isInteractable;
+        _joinButton.interactable = isInteractable;
+
+        if (_roomButtons.Count > 0)
+        {
+            foreach (Button roomButton in _roomButtons)
+            {
+                roomButton.interactable = isInteractable;
+            }
+        }
+    }
+
+    private void HandleRoomLeft()
+    {
+        _session = null;
+        ShowLobbyPanel();
+    }
+
+    private void RestoreRoom()
+    {
+        if (!NetworkManager.Singleton.IsListening) return;
+
+        _session = MultiplayerService.Instance.Sessions.Values.FirstOrDefault();
+        if (_session == null) return;
+
+        HideLobbyPanel();
+        ShowRoomPanel();
     }
 }
