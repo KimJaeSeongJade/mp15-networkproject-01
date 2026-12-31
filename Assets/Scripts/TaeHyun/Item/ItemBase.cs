@@ -48,7 +48,7 @@ public abstract class ItemBase : NetworkBehaviour, ICarriable
     /// <summary>
     /// 칸에 도착했을 때 아이템이 할 일은 없음. 위치 상태와 칸 기록은 Carriable이 처리
     /// </summary>
-    public void OnArrived(Vector3Int cell, NetworkObject mover)
+    public void OnArrived(Vector2Int cell, NetworkObject mover)
     {
     }
 }
