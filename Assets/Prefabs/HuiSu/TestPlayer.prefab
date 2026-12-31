@@ -15,6 +15,10 @@ GameObject:
   - component: {fileID: 5425599377539552230}
   - component: {fileID: 4008414841998492079}
   - component: {fileID: -4251485371731550421}
+  - component: {fileID: 8544563338528049043}
+  - component: {fileID: 3041538745289949747}
+  - component: {fileID: 4767385170931857041}
+  - component: {fileID: 1759942427382787685}
   m_Layer: 0
   m_Name: TestPlayer
   m_TagString: Untagged
@@ -169,4 +173,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7ec5559ba2661748a69c1b374757c96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLifeTester
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &8544563338528049043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee69d12349fc80948859ec692b95f53b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Carriable
+  ShowTopMostFoldoutHeaderGroup: 1
+  _carriableType: 2
+--- !u!114 &3041538745289949747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98a1b64e76ad24c41b3dac00f0b098a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarriableTester
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &4767385170931857041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e092025ff23e64e919181157223c04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHand
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &1759942427382787685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540708689297144372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5f792b4c80bd7449b1b1ce3fa44a5c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHandTester
   ShowTopMostFoldoutHeaderGroup: 1
