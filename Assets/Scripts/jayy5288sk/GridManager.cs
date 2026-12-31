@@ -95,7 +95,7 @@ public class GridManager : MonoBehaviour
         return false;
     }
 
-    public bool IsBlockExplode(Vector2Int targetCell)
+    public bool IsExplodeBlocked(Vector2Int targetCell)
     {
         if (!IsCellInMap(targetCell)) return true;
 

@@ -21,9 +21,9 @@ public class GridTest : MonoBehaviour
                   $"/ 새 칸 {GridManager.Instance.GetContainedObject(cell).Count}개");
 
         Debug.Log($"이전 칸 이동 막힘 {GridManager.Instance.IsMoveBlocked(_lastCell)}, " +
-                  $"폭발 막힘 {GridManager.Instance.IsBlockExplode(_lastCell)} " +
+                  $"폭발 막힘 {GridManager.Instance.IsExplodeBlocked(_lastCell)} " +
                   $"/ 새 칸 이동 막힘 {GridManager.Instance.IsMoveBlocked(cell)}, " +
-                  $"폭발 막힘 {GridManager.Instance.IsBlockExplode(cell)}");
+                  $"폭발 막힘 {GridManager.Instance.IsExplodeBlocked(cell)}");
 
         _lastCell = cell;
         
