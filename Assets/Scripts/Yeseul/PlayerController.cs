@@ -14,15 +14,16 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private InputActionReference _bombInputAction;
     [SerializeField] private InputActionReference _InteractAction;
     [SerializeField] private NetworkObject _bomb;
-    [SerializeField] private Vector3 _bombPos;
-   
+    [SerializeField] private Transform _bombPos;
     
     private Vector2 _moveInput;
+    private NetworkObject _Client;
 
     public override void OnNetworkSpawn()
     {
         if(!IsOwner) return;
         BindInputEvents();
+        _Client = NetworkObject;
     }
     public override void OnNetworkDespawn()
     {
@@ -35,7 +36,7 @@ public class PlayerController : NetworkBehaviour
     private void BindInputEvents()
     {
         _moveInputAction.action.Enable();
-        _moveInputAction.action.Enable();
+        _bombInputAction.action.Enable();
         _moveInputAction.action.performed += ReadInput;
         _moveInputAction.action.canceled += StopInput;
         _bombInputAction.action.performed += CallInstall;
@@ -70,7 +71,7 @@ public class PlayerController : NetworkBehaviour
 
     private void PlayerPosToGrid()
     {
-        // 플레이어의 현재 위치값 호스트에 보고
+        // 플레이어의 현재 위치값 모든 클라이언트에 보고
         // 이동을 원할 때 플레이어 현재 위치 + 이동방향에 장애물이 있는지 판별
         // 장애물 있을시 이동 막힘 구현
     }
@@ -83,7 +84,6 @@ public class PlayerController : NetworkBehaviour
         InstallBombRpc();
     }
     
-    // 서버를 통하지않고 각 클라이언트들에게 만들도록 지시.
     [Rpc(SendTo.ClientsAndHost)]
     private void InstallBombRpc()
     {
@@ -93,8 +93,11 @@ public class PlayerController : NetworkBehaviour
             return;
         }*/
 
-        NetworkObject tempBomb = Instantiate(_bomb, _bombPos, Quaternion.identity);
-       
+        NetworkObject tempBomb = Instantiate(_bomb, _bombPos.position, Quaternion.identity);
+        Bomb temp = tempBomb.GetComponent<Bomb>();
+        temp._lastPicker = _Client;
+        temp._bombPawer = _playerData._playerBombPawer;
+        
         // 폭탄 그리드 위치정보 전달 -> 이것도 각자 그리드 가지고있게하기로 함.
         
         if(!IsOwner) return;
@@ -106,5 +109,4 @@ public class PlayerController : NetworkBehaviour
         if(!IsOwner) return;
         // 폭탄 설치 동작 애니메이션 + 효과음 재생
     }
-    
 }

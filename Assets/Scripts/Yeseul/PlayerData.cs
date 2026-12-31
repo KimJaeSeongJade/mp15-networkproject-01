@@ -17,7 +17,9 @@ public class PlayerData : NetworkBehaviour
    public int _playerBombCount;
    public int _playerBombPawer;
    
+   // 플레이어 기능 체크
    public bool _canPlayerInstall;
+   public bool _haveGloves;
    
    private void Start() => InitPlayerData();
 
@@ -44,6 +46,7 @@ public class PlayerData : NetworkBehaviour
       {
          _canPlayerInstall = false;
       }
-      
    }
+   
+   
 }
