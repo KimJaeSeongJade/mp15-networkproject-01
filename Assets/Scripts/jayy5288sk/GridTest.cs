@@ -20,7 +20,11 @@ public class GridTest : MonoBehaviour
         Debug.Log($"이전 칸 {GridManager.Instance.GetContainedObject(_lastCell).Count}개 " +
                   $"/ 새 칸 {GridManager.Instance.GetContainedObject(cell).Count}개");
 
-        
+        Debug.Log($"이전 칸 이동 막힘 {GridManager.Instance.IsMoveBlocked(_lastCell)}, " +
+                  $"폭발 막힘 {GridManager.Instance.IsBlockExplode(_lastCell)} " +
+                  $"/ 새 칸 이동 막힘 {GridManager.Instance.IsMoveBlocked(cell)}, " +
+                  $"폭발 막힘 {GridManager.Instance.IsBlockExplode(cell)}");
+
         _lastCell = cell;
         
         Vector3 center = GridManager.Instance.CellToWorld(cell);

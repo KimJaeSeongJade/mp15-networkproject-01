@@ -76,6 +76,41 @@ public class GridManager : MonoBehaviour
         
         return Array.Empty<GameObject>(); // 없으면 빈 목록 제시
     }
+
+    // 움직임이 블록되는지 판별
+    public bool IsMoveBlocked(Vector2Int targetCell)
+    {
+        if (!IsCellInMap(targetCell)) return true;
+
+        foreach (GameObject objects in GetContainedObject(targetCell))
+        {
+            if (objects != null
+                && objects.TryGetComponent(out Blocker blocker)
+                && blocker.IsBlockMove)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool IsBlockExplode(Vector2Int targetCell)
+    {
+        if (!IsCellInMap(targetCell)) return true;
+
+        foreach (GameObject objects in GetContainedObject(targetCell))
+        {
+            if (objects != null
+                && objects.TryGetComponent(out Blocker blocker)
+                && blocker.IsBlockExplosion)
+            {
+                return true;
+            }
+        }
+        
+        return false;
+    }
     
     private void Init()
     {
