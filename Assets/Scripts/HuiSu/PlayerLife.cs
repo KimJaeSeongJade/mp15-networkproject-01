@@ -10,12 +10,19 @@ public class PlayerLife : NetworkBehaviour
     private NetworkVariable<LifeState> _state = new NetworkVariable<LifeState>(LifeState.Normal);
     // 기절한 시각, 호스트만 기록
     private double _stunStartTime;
+    
     public LifeState State { get { return _state.Value; } }
+    
     /// <summary>
     /// 연출, 기절상태의 이동,폭발 제약처럼 생존 상태에 반응하는 기능을
     /// PlayerLife가 몰라도 되도록 이벤트로 분리
     /// </summary>
     public event Action <LifeState, LifeState> StateChanged;
+
+    /// <summary>
+    /// 플레이어가 기절할 때 [1.데미지를 입은사람]과 [2.폭탄을 다룬 사람]을 순서대로 게임매니저 쪽으로 넘김
+    /// </summary>
+    public event Action<NetworkObject, NetworkObject> PlayerStunned;
     
     public override void OnNetworkSpawn()
     {
@@ -42,12 +49,13 @@ public class PlayerLife : NetworkBehaviour
         StateChanged?.Invoke(fromState, toState);
     }
 
-    public void Stun()
+    public void Stun(NetworkObject bombHandler)
     {
         if (TryChangeState(LifeState.Stunned))
         {
             _stunStartTime = NetworkManager.ServerTime.Time;
             Debug.Log($"PlayerLife: {OwnerClientId} - 기절한 시각: {_stunStartTime}");
+            PlayerStunned?.Invoke(NetworkObject, bombHandler);
         }
     }
 

@@ -10,15 +10,47 @@ public class PlayerLifeTester : NetworkBehaviour
         CacheComponents();
     }
 
+    private void OnEnable()
+    {
+        BindPlayerLifeEvents();
+    }
+    
+    private void Update()
+    {
+        ReadInput();
+    }
+
+    private void OnDisable()
+    {
+        UnbindPlayerLifeEvents();
+    }
+    
     private void CacheComponents()
     {
         _PlayerLife = GetComponent<PlayerLife>();
     }
 
-    private void Update()
+    private void BindPlayerLifeEvents()
     {
-        ReadInput();
+        _PlayerLife.PlayerStunned += OnPlayerStunned;
     }
+
+    private void UnbindPlayerLifeEvents()
+    {
+        _PlayerLife.PlayerStunned -= OnPlayerStunned;
+    }
+
+    private void OnPlayerStunned(NetworkObject victim, NetworkObject bombHandler)
+    {
+        if (bombHandler == null)
+        {
+            Debug.Log($"PlayerLifeTester: 폭탄 소유자 - [없음], 기절 대상 - [{victim.OwnerClientId}]");
+            return;
+        }
+
+        Debug.Log($"PlayerLifeTester: 폭탄 소유자 - [{bombHandler.OwnerClientId}], 기절 대상 - [{victim.OwnerClientId}]");
+    }
+    
 
     private void ReadInput()
     {
@@ -29,7 +61,7 @@ public class PlayerLifeTester : NetworkBehaviour
 
         if (Keyboard.current.kKey.wasPressedThisFrame)
         {
-            _PlayerLife.Stun();
+            _PlayerLife.Stun(NetworkManager.LocalClient.PlayerObject);
             LogState();
         }
 
@@ -44,6 +76,12 @@ public class PlayerLifeTester : NetworkBehaviour
         {
             if (!IsServer) return;
              SendMessage("Eliminate");
+        }
+        
+        if (Keyboard.current.nKey.wasPressedThisFrame)
+        {
+            _PlayerLife.Stun(null);
+            LogState();
         }
         
     }
