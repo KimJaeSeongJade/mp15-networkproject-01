@@ -147,6 +147,13 @@ public class GridManager : MonoBehaviour
     
     private void Init()
     {
+        // 이미  GridManager가 있으면, 나중에 만들어진 것을 제거
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+            return;
+        }
+        
         Instance = this;
         _grid = GetComponent<Grid>();
     }
