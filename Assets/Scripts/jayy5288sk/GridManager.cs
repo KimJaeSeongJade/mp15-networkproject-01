@@ -85,8 +85,8 @@ public class GridManager : MonoBehaviour
         foreach (GameObject objects in GetContainedObject(targetCell))
         {
             if (objects != null
-                && objects.TryGetComponent(out Blocker blocker)
-                && blocker.IsBlockMove)
+                && objects.TryGetComponent(out CellBlocker blocker)
+                && blocker.BlockMovement)
             {
                 return true;
             }
@@ -102,8 +102,8 @@ public class GridManager : MonoBehaviour
         foreach (GameObject objects in GetContainedObject(targetCell))
         {
             if (objects != null
-                && objects.TryGetComponent(out Blocker blocker)
-                && blocker.IsBlockExplosion)
+                && objects.TryGetComponent(out CellBlocker blocker)
+                && blocker.BlockExplosion)
             {
                 return true;
             }
