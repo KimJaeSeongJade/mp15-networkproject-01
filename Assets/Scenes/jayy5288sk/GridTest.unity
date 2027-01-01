@@ -254,11 +254,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 178885870}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7867ee0d2be586f4bbde0db3057559d6, type: 3}
+  m_Script: {fileID: 11500000, guid: 3550c0eda3740604ab518ee4a318eccf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Blocker
-  _isBlockMove: 1
-  _isBlockExplosion: 1
+  m_EditorClassIdentifier: Assembly-CSharp::CellBlocker
+  _blockMovement: 1
+  _blockExplosion: 1
 --- !u!1 &636231540
 GameObject:
   m_ObjectHideFlags: 0
