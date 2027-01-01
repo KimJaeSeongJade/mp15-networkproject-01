@@ -7,10 +7,10 @@ using UnityEngine;
 public class PlayerStateDisplay : NetworkBehaviour
 {
     [SerializeField] private Color _stunnedStateColor = Color.yellow;
-    [SerializeField] private Color _eliminatedStateColor = Color.red;
     private Color _defaultColor;
     private Material _material;
     private PlayerLife _playerLife;
+    private Renderer[] _renderers;
     
     private void Awake()
     {
@@ -24,7 +24,7 @@ public class PlayerStateDisplay : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        ChangeMaterialColor(_playerLife.State);
+        UpdateStateDisplay(_playerLife.State);
     }
 
     private void OnDisable()
@@ -45,6 +45,7 @@ public class PlayerStateDisplay : NetworkBehaviour
         _playerLife = GetComponent<PlayerLife>();
         _material = GetComponent<MeshRenderer>().material;
         _defaultColor = _material.color;
+        _renderers = GetComponentsInChildren<Renderer>();
     }
 
     private void BindPlayerLifeEvents()
@@ -60,10 +61,10 @@ public class PlayerStateDisplay : NetworkBehaviour
     private void OnLifeStateChanged(LifeState fromState, LifeState toState)
     { 
         Debug.Log($"PlayerStateDisplay: {_playerLife.OwnerClientId}의 상태 변경 - {fromState} -> {toState} 상태 전환 연출 적용");
-        ChangeMaterialColor(toState);
+        UpdateStateDisplay(toState);
     }
     
-    private void ChangeMaterialColor(LifeState toState)
+    private void UpdateStateDisplay(LifeState toState)
     {
         switch (toState)
         {
@@ -71,11 +72,19 @@ public class PlayerStateDisplay : NetworkBehaviour
                 _material.color = _stunnedStateColor;
                 break;
             case LifeState.Eliminated:
-                _material.color = _eliminatedStateColor;
+                HideRenderer();
                 break;
             case LifeState.Normal:
                 _material.color = _defaultColor;
                 break;
+        }
+    }
+
+    private void HideRenderer()
+    {
+        foreach(Renderer renderer in _renderers)
+        {
+            renderer.enabled = false;
         }
     }
 }

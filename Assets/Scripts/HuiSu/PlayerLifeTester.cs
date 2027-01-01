@@ -10,46 +10,78 @@ public class PlayerLifeTester : NetworkBehaviour
         CacheComponents();
     }
 
-    private void CacheComponents()
+    private void OnEnable()
     {
-        _PlayerLife = GetComponent<PlayerLife>();
+        BindPlayerLifeEvents();
     }
-
+    
     private void Update()
     {
         ReadInput();
     }
 
-    private void ReadInput()
+    private void OnDisable()
     {
-        if (Keyboard.current.jKey.wasPressedThisFrame)
+        UnbindPlayerLifeEvents();
+    }
+    
+    private void CacheComponents()
+    {
+        _PlayerLife = GetComponent<PlayerLife>();
+    }
+
+    private void BindPlayerLifeEvents()
+    {
+        _PlayerLife.PlayerStunned += OnPlayerStunned;
+        _PlayerLife.PlayerEliminated += OnPlayerEliminated;
+    }
+
+    private void UnbindPlayerLifeEvents()
+    {
+        _PlayerLife.PlayerStunned -= OnPlayerStunned;
+        _PlayerLife.PlayerEliminated -= OnPlayerEliminated;
+    }
+
+    private void OnPlayerStunned(NetworkObject victim, NetworkObject bombHandler)
+    {
+        if (bombHandler == null)
         {
-            LogState();
+            Debug.Log($"PlayerLifeTester: 폭탄 소유자 - [없음], 기절 대상 - [{victim.OwnerClientId}]");
+            return;
         }
 
+        Debug.Log($"PlayerLifeTester: 폭탄 소유자 - [{bombHandler.OwnerClientId}], 기절 대상 - [{victim.OwnerClientId}]");
+    }
+
+    private void OnPlayerEliminated(NetworkObject player)
+    {
+        Debug.Log($"PlayerLifeTester: {player.OwnerClientId} {_PlayerLife.State}");
+    }
+
+    private void ReadInput()
+    {
         if (Keyboard.current.kKey.wasPressedThisFrame)
         {
-            _PlayerLife.Stun();
-            LogState();
+            _PlayerLife.Stun(NetworkManager.LocalClient.PlayerObject);
         }
 
         if (Keyboard.current.lKey.wasPressedThisFrame)
         {
             if (!IsServer) return;
             _PlayerLife.Revive();
-            LogState();
         }
 
         if (Keyboard.current.qKey.wasPressedThisFrame)
         {
             if (!IsServer) return;
-             SendMessage("Eliminate");
+             _PlayerLife.SendMessage("Eliminate");
+        }
+        
+        if (Keyboard.current.nKey.wasPressedThisFrame)
+        {
+            _PlayerLife.Stun(null);
         }
         
     }
 
-    private void LogState()
-    {
-        Debug.Log($"PlayerLifeTester: {OwnerClientId}의 현재상태 - [{_PlayerLife.State}]");
-    }
 }
