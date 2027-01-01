@@ -24,6 +24,11 @@ public class PlayerLife : NetworkBehaviour
     /// </summary>
     public event Action<NetworkObject, NetworkObject> PlayerStunned;
     
+    /// <summary>
+    /// 플레이어가 탈락할 때 탈락한 플레이어를 게임매니저 쪽으로 넘김
+    /// </summary>
+    public event Action<NetworkObject> PlayerEliminated;
+    
     public override void OnNetworkSpawn()
     {
         BindNetworkStateEvents();
@@ -54,7 +59,6 @@ public class PlayerLife : NetworkBehaviour
         if (TryChangeState(LifeState.Stunned))
         {
             _stunStartTime = NetworkManager.ServerTime.Time;
-            Debug.Log($"PlayerLife: {OwnerClientId} - 기절한 시각: {_stunStartTime}");
             PlayerStunned?.Invoke(NetworkObject, bombHandler);
         }
     }
@@ -66,7 +70,11 @@ public class PlayerLife : NetworkBehaviour
 
     private void Eliminate()
     {
-        TryChangeState(LifeState.Eliminated);
+        if(TryChangeState(LifeState.Eliminated))
+        {
+            PlayerEliminated?.Invoke(NetworkObject);
+        }
+        
     }
 
     /// <summary>
@@ -79,11 +87,9 @@ public class PlayerLife : NetworkBehaviour
         _state.Value = nextState;
         return true;
     }
-
-    /// <summary>
-    /// 실제 전환이 이루어져야하는 경우를 제외하고는 상태 전이를 허용하지 않음
-    /// 막히는 예시: 기절에서 다시 기절 상태로 변하는 경우
-    /// </summary>
+    
+    // 실제 전환이 이루어져야하는 경우를 제외하고는 상태 전이를 허용하지 않음
+    // 막히는 예시: 기절에서 다시 기절 상태로 변하는 경우
     private bool CanChangeState(LifeState currentState, LifeState nextState)
     {
         if (currentState == LifeState.Normal && nextState == LifeState.Stunned) return true;

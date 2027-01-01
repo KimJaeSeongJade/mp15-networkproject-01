@@ -21,7 +21,6 @@ public class Carriable : NetworkBehaviour
     {
         BindNetworkStateEvents();
         CheckType();
-        LogState();
     }
 
     public override void OnNetworkDespawn()
@@ -50,11 +49,6 @@ public class Carriable : NetworkBehaviour
         {
             Debug.LogError($"Carriable: {this.name} 물체 타입이 인스펙터에서 설정되지 않았습니다");
         }
-    }
-
-    private void LogState()
-    {
-        Debug.Log($"Carriable: [{_carriableType}]{OwnerClientId}의 현재 상태 - {_state.Value}");
     }
 
     /// <summary>
