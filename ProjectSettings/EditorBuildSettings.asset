@@ -11,6 +11,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Pistol357/LobbyScene.unity
     guid: 63e8f2e74e355fc41b939abc9058b5f2
+  - enabled: 1
+    path: Assets/Scenes/Pistol357/GameScene.unity
+    guid: 58f2118800dfc164aa4224a8c937fb95
+  - enabled: 1
+    path: Assets/Scenes/Yeseul_PlayerTest.unity
+    guid: 80e70da124ba9a145b217b004f15f1c1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

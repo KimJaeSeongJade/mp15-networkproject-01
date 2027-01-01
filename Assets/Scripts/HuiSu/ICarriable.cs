@@ -22,5 +22,5 @@ public interface ICarriable
     /// </summary>
     /// <param name="cell">던지기 도착 칸</param>
     /// <param name="mover">던지거나 든 사람</param>
-    void OnArrived(Vector3Int cell, NetworkObject mover);
+    void OnArrived(Vector2Int cell, NetworkObject mover);
 }
