@@ -5,7 +5,7 @@ using UnityEngine;
 /// 모든 아이템의 공통 틀. 들고 던질 수 있는 물체의 규격(ICarriable)을 채우고, 사용했을 때의 순서를 정한다.
 /// 아이템 종류마다 이 클래스를 상속해 ApplyEffect에 자기 효과만 작성하고, 종류별 프리팹에 붙인다.
 /// </summary>
-public abstract class ItemBase : NetworkBehaviour, ICarriable
+public abstract class ItemBase : NetworkBehaviour, ICarriable, IExplodable
 {
     /// <summary>
     /// 아이템을 사용하고 효과가 실제로 적용됐는지 반환. 호스트에서만 성공
@@ -51,4 +51,15 @@ public abstract class ItemBase : NetworkBehaviour, ICarriable
     public void OnArrived(Vector3Int cell, NetworkObject mover)
     {
     }
+
+    public void OnExploded(NetworkObject lastHandler)
+    {
+        // 폭발에 맞았을 때 아이템은 사라진다. 폭발 범위 안에 있으면 폭발 처리에서 호출된다.
+        // 폭발 처리에서 이미 IsSpawned를 false로 바꾸므로, 여기서 다시 Destroy하면 오류가 난다.
+        if (IsServer && IsSpawned)
+        {
+            NetworkObject.Despawn();
+        }
+    }
 }
+                                     
