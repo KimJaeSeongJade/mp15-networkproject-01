@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6068761353904147138}
   - component: {fileID: 5759209468934078437}
   - component: {fileID: 494258547152054980}
+  - component: {fileID: 1437980468189521336}
   m_Layer: 0
   m_Name: ChainItem
   m_TagString: Untagged
@@ -77,6 +78,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChainItem
   ShowTopMostFoldoutHeaderGroup: 1
   _chainPrefab: {fileID: 3663903659951837734, guid: 7dfbd36da947ab341bbd340c2b515cc6, type: 3}
+--- !u!114 &1437980468189521336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8359139301293168711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee69d12349fc80948859ec692b95f53b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Carriable
+  ShowTopMostFoldoutHeaderGroup: 1
+  _carriableType: 3
 --- !u!1001 &7300811445825094758
 PrefabInstance:
   m_ObjectHideFlags: 0
