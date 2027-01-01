@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(-10)]
 [RequireComponent(typeof(Grid))]
 public class GridManager : MonoBehaviour
 {
@@ -9,11 +10,22 @@ public class GridManager : MonoBehaviour
     
     [SerializeField] private Vector2Int _mapSize = new Vector2Int(15, 13); // 맵 크기(가로 칸, 세로 칸)
     
+    public Vector2Int MapSize => _mapSize; // 외부에서 맵 크기를 읽을 때 사용
+    
     private Grid _grid; // 좌표 변환용 Grid 컴포넌트
     private readonly Dictionary<Vector2Int, List<GameObject>> _cells = new(); // 칸에 놓인 오브젝트 목록
-
+    
     private void Awake() => Init();
 
+    // Scene 전환 시, static인 GridManager Instance를 비우기 위함.
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+    
     // 월드 좌표를 칸 번호로 변환
     public Vector2Int WorldToCell(Vector3 worldPosition)
     {
@@ -94,7 +106,8 @@ public class GridManager : MonoBehaviour
 
         return false;
     }
-
+    
+    // 폭발이 블록되는지 판별
     public bool IsExplodeBlocked(Vector2Int targetCell)
     {
         if (!IsCellInMap(targetCell)) return true;
@@ -110,6 +123,26 @@ public class GridManager : MonoBehaviour
         }
         
         return false;
+    }
+    
+    // 걸어서 인접한 칸을 갈 수 있는지 판별
+    public bool IsCanPlayerMove(Vector2Int currentCell, Vector2Int targetCell)
+    {
+        if (!IsCellInMap(targetCell)) return false; // 맵 안에 없으면 이동 불가
+        
+        Vector2Int direction = targetCell - currentCell;
+
+        foreach (GameObject objects in  GetContainedObject(targetCell))
+        {
+            if (objects != null
+                && objects.TryGetComponent(out CellBlocker blocker)
+                && blocker.IsPlayerMoveBlocked(direction))
+            {
+                return false;
+            }
+        }
+        
+        return true;
     }
     
     private void Init()
