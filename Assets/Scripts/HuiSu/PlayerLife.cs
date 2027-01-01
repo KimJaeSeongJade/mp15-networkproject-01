@@ -1,15 +1,16 @@
 using UnityEngine;
 using System;
 using Unity.Netcode;
+using System.Collections;
 
 /// <summary>
 /// 플레이어의 생존 상태를 저장 및 전환
 /// </summary>
 public class PlayerLife : NetworkBehaviour
 {
+    [SerializeField] private float _stunTimeLimit = 15;
+    private Coroutine _stunTimer;
     private NetworkVariable<LifeState> _state = new NetworkVariable<LifeState>(LifeState.Normal);
-    // 기절한 시각, 호스트만 기록
-    private double _stunStartTime;
     
     public LifeState State { get { return _state.Value; } }
     
@@ -37,6 +38,7 @@ public class PlayerLife : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         UnbindNetworkStateEvents();
+        StopStunTimer();
     }
     
     private void BindNetworkStateEvents()
@@ -58,14 +60,17 @@ public class PlayerLife : NetworkBehaviour
     {
         if (TryChangeState(LifeState.Stunned))
         {
-            _stunStartTime = NetworkManager.ServerTime.Time;
+            _stunTimer = StartCoroutine(CountStunTime());
             PlayerStunned?.Invoke(NetworkObject, bombHandler);
         }
     }
 
     public void Revive()
     {
-        TryChangeState(LifeState.Normal);
+        if (TryChangeState(LifeState.Normal))
+        {
+            StopStunTimer();
+        }
     }
 
     private void Eliminate()
@@ -96,5 +101,18 @@ public class PlayerLife : NetworkBehaviour
         if (currentState == LifeState.Stunned && nextState == LifeState.Normal) return true;
         if (currentState == LifeState.Stunned && nextState == LifeState.Eliminated) return true;
         return false;
+    }
+
+    private IEnumerator CountStunTime()
+    {
+        yield return new WaitForSeconds(_stunTimeLimit);
+        Eliminate();
+    }
+
+    private void StopStunTimer()
+    {
+        if (_stunTimer == null) return;
+        StopCoroutine(_stunTimer);
+        _stunTimer = null;
     }
 }
