@@ -145,6 +145,26 @@ public class GridManager : MonoBehaviour
         return true;
     }
     
+    // 빨강: 이동과 폭발 모두 막음, 파랑: 이동만 막음, 초록: 이동 가능
+    private void OnDrawGizmos()
+    {
+        if (!Application.isPlaying || _grid == null) return;
+
+        for (int x = 0; x < _mapSize.x; x++)
+        {
+            for (int y = 0; y < _mapSize.y; y++)
+            {
+                Vector2Int cell = new Vector2Int(x, y);
+
+                if (!IsMoveBlocked(cell)) Gizmos.color = Color.green;
+                else if (IsExplodeBlocked(cell)) Gizmos.color = Color.red;
+                else Gizmos.color = Color.blue;
+
+                Gizmos.DrawWireCube(CellToWorld(cell), new Vector3(0.9f, 0.05f, 0.9f));
+            }
+        }
+    }
+    
     private void Init()
     {
         // 이미  GridManager가 있으면, 나중에 만들어진 것을 제거
