@@ -14,6 +14,7 @@ public class Carriable : NetworkBehaviour
     private Vector2Int? _recordedCell;
     
     public CarryState State => _state.Value;
+    public CarriableType Type => _carriableType;
     /// <summary>
     /// 플레이어, 아이템, 폭탄은 위치상태 변화에 따른 처리가 모두 다름
     /// 물체마다 다른 반응을 직접 호출하지 않고 이벤트로 분리
