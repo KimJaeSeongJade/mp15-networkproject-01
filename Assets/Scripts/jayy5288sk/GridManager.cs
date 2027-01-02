@@ -43,7 +43,7 @@ public class GridManager : MonoBehaviour
     }
     
     // 칸 번호가 맵 안에 있는지 판별
-    public bool IsCellInMap(Vector2Int cell)
+    public bool  IsCellInMap(Vector2Int cell)
     {
         return cell.x >= 0 
                && cell.x < _mapSize.x

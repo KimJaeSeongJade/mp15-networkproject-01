@@ -157,14 +157,11 @@ GameObject:
   - component: {fileID: 7675048609403463900}
   - component: {fileID: 7348618150940642002}
   - component: {fileID: 4008414841998492079}
-  - component: {fileID: -4251485371731550421}
   - component: {fileID: 8544563338528049043}
-  - component: {fileID: 3041538745289949747}
   - component: {fileID: 4767385170931857041}
-  - component: {fileID: 1759942427382787685}
   - component: {fileID: 5234708934493252404}
   - component: {fileID: 3927334771921036978}
-  - component: {fileID: 3009045327511095759}
+  - component: {fileID: 548591171389904792}
   m_Layer: 0
   m_Name: Test_Yeseul
   m_TagString: Untagged
@@ -281,16 +278,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3168940815
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 30164974
+  InScenePlacedSourceGlobalObjectIdHash: 1843798531
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
@@ -309,19 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLife
   ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &-4251485371731550421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7540708689297144372}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7ec5559ba2661748a69c1b374757c96, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerLifeTester
-  ShowTopMostFoldoutHeaderGroup: 1
+  _stunTimeLimit: 15
 --- !u!114 &8544563338528049043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,19 +321,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carriable
   ShowTopMostFoldoutHeaderGroup: 1
   _carriableType: 2
---- !u!114 &3041538745289949747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7540708689297144372}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98a1b64e76ad24c41b3dac00f0b098a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarriableTester
-  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &4767385170931857041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361,19 +333,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6e092025ff23e64e919181157223c04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHand
-  ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &1759942427382787685
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7540708689297144372}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5f792b4c80bd7449b1b1ce3fa44a5c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHandTester
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &5234708934493252404
 MonoBehaviour:
@@ -442,7 +401,7 @@ MonoBehaviour:
   _playerBombPawer: 0
   _canPlayerInstall: 0
   _haveGloves: 0
---- !u!114 &3009045327511095759
+--- !u!114 &548591171389904792
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -453,7 +412,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7155e8c4dfada9c499c215e2762266fe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::TestController
   ShowTopMostFoldoutHeaderGroup: 1
   _playerData: {fileID: 3927334771921036978}
   _playerLife: {fileID: 4008414841998492079}
