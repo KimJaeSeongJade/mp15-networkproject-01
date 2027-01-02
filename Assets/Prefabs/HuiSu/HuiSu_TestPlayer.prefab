@@ -169,7 +169,7 @@ GameObject:
   - component: {fileID: 4042912337718050961}
   - component: {fileID: 7229687058741187011}
   m_Layer: 0
-  m_Name: TestPlayer
+  m_Name: HuiSu_TestPlayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

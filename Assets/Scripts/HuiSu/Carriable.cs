@@ -10,7 +10,11 @@ public class Carriable : NetworkBehaviour
     [SerializeField] private CarriableType _carriableType;
     private NetworkVariable<CarryState> _state = new NetworkVariable<CarryState>(CarryState.Grounded);
     
-    public CarryState State {get {return _state.Value;} }
+    // 아직 좌표에 기록되지 않은 상태(null)를 구분하기위해 nullable 사용
+    private Vector2Int? _recordedCell;
+    
+    public CarryState State => _state.Value;
+    public CarriableType Type => _carriableType;
     /// <summary>
     /// 플레이어, 아이템, 폭탄은 위치상태 변화에 따른 처리가 모두 다름
     /// 물체마다 다른 반응을 직접 호출하지 않고 이벤트로 분리
@@ -21,11 +25,13 @@ public class Carriable : NetworkBehaviour
     {
         BindNetworkStateEvents();
         CheckType();
+        RecordSpawnCell();
     }
 
     public override void OnNetworkDespawn()
     {
        UnbindNetworkStateEvents();
+       RemoveFromGrid();
     }
 
     private void BindNetworkStateEvents()
@@ -49,6 +55,18 @@ public class Carriable : NetworkBehaviour
         {
             Debug.LogError($"Carriable: {this.name} 물체 타입이 인스펙터에서 설정되지 않았습니다");
         }
+    }
+
+    // 물체 생성시 초기위치값을 기록
+    private void RecordSpawnCell()
+    {
+        if (GridManager.Instance == null)
+        {
+            Debug.LogWarning($"Carriable: {gameObject.name} - GridManager가 없어 칸을 기록하지 못했습니다.");
+            return;
+        }
+        Vector2Int cell = GridManager.Instance.WorldToCell(transform.position);
+        AddToGrid(cell);
     }
 
     /// <summary>
@@ -96,5 +114,23 @@ public class Carriable : NetworkBehaviour
         if (_state.Value != fromState) return false;
         _state.Value = toState;
         return true;
+    }
+
+    private void AddToGrid(Vector2Int cell)
+    {
+        GridManager.Instance.AddCell(gameObject, cell);
+        _recordedCell = cell;
+        Debug.Log($"Carriable: 호스트[{IsServer}] {gameObject.name}가 {_recordedCell} 좌표에 기록됨");
+    }
+
+    private void RemoveFromGrid()
+    {
+        if (_recordedCell == null) return;
+        if (GridManager.Instance == null) return;
+        
+        GridManager.Instance.RemoveCell(gameObject, _recordedCell.Value);
+        Debug.Log($"Carriable: 호스트[{IsServer}] {gameObject.name}가 {_recordedCell} 좌표에서 삭제됨");
+        Debug.Log($"Carriable: 호스트[{IsServer}] 좌표에 남은 물체 수 [{GridManager.Instance.GetContainedObject(_recordedCell.Value).Count}]");
+        _recordedCell = null;
     }
 }
