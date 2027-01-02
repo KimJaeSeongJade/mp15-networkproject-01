@@ -12,7 +12,7 @@ public class PlayerLife : NetworkBehaviour
     private Coroutine _stunTimer;
     private NetworkVariable<LifeState> _state = new NetworkVariable<LifeState>(LifeState.Normal);
     
-    public LifeState State { get { return _state.Value; } }
+    public LifeState State => _state.Value;
     
     /// <summary>
     /// 연출, 기절상태의 이동,폭발 제약처럼 생존 상태에 반응하는 기능을

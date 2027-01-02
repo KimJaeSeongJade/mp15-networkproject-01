@@ -43,6 +43,11 @@ public class CarriableTester : NetworkBehaviour
          _carriable.SendMessage("FlyingToGrounded");
          Debug.Log($"CarriableTester: {OwnerClientId}({name})의 현재상태 - [{_carriable.State}]");
       }
+
+      if (Keyboard.current.digit5Key.wasPressedThisFrame)
+      {
+         if(IsServer) NetworkObject.Despawn();
+      }
    }
    
    private void LogState(bool value)

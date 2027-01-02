@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 6334691877009892586}
   - component: {fileID: 3829946093369918493}
   m_Layer: 0
-  m_Name: TestBomb
+  m_Name: HuiSu_TestBomb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

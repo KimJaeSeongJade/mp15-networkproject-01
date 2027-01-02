@@ -14,7 +14,7 @@ public class PlayerHand : NetworkBehaviour
     /// 빈손인지 확인시키는 프로퍼티. 저장된 대상 번호로만 판단
     /// 대상 번호는 있지만 대상을 찾지 못한 경우는 빈손이 아님
     /// </summary>
-    public bool IsEmpty { get { return _heldObject.Value.Equals(new NetworkObjectReference((NetworkObject)null)); } }
+    public bool IsEmpty => _heldObject.Value.Equals(new NetworkObjectReference((NetworkObject)null));
 
     /// <summary>
     /// 든 대상을 찾아 전달. 빈손이거나 대상을 찾지 못하면 false
