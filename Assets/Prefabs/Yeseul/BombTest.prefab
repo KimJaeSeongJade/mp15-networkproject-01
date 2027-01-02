@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4732715835900578802}
   - component: {fileID: 4818800922201071406}
   - component: {fileID: 7882772870832947838}
+  - component: {fileID: 4190367532906693272}
   m_Layer: 0
   m_Name: BombTest
   m_TagString: Untagged
@@ -157,6 +158,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _carryState: {fileID: 7882772870832947838}
   _lifeTime: 2.8
+  _bombEffecter: {fileID: 5295793910826710408, guid: 112cb36736d812e41867b36702580451, type: 3}
   _bombTimeOut: 0
   _bombPawer: 0
   _lastHandler: {fileID: 0}
@@ -175,3 +177,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carriable
   ShowTopMostFoldoutHeaderGroup: 1
   _carriableType: 1
+--- !u!114 &4190367532906693272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6708333524547765828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3550c0eda3740604ab518ee4a318eccf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellBlocker
+  _blockMovement: 1
+  _blockExplosion: 0
+  _exitDirection: {x: 0, y: 0}

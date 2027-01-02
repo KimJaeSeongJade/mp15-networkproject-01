@@ -100,7 +100,11 @@ public class PlayerController : NetworkBehaviour
         }
     }
     
-    // 갈 수 없는 칸이 앞에 있을 때 (모서리쪽) 시각적으로 더 갈 수 있는데 막힌 것 처럼 보임. -> 멈춤 기준이 되는 포지션값이 따로 있어야할 것 같다.
+    // ----갈 수 없는 칸이 앞에 있을 때 (모서리쪽) 시각적으로 더 갈 수 있는데 막힌 것 처럼 보임. -> 멈춤 기준이 되는 포지션값이 따로 있어야할 것 같다.
+    /// <summary>
+    /// 다음 블록으로 갈 수 있는지 체크
+    /// </summary>
+    /// <returns></returns>
     private bool CanPlayerMove() 
     {
         Vector3 temp = transform.position;
@@ -127,18 +131,25 @@ public class PlayerController : NetworkBehaviour
         }
     }
     //======================================================
+    /// <summary>
+    /// Spacebar 키 눌렸을 떼_ 폭탄 키 눌렸을 때
+    /// </summary>
+    /// <param name="ctx"></param>
     private void CallInstallBomb(InputAction.CallbackContext ctx)
     {
-        if(!_playerData._canPlayerInstall) return;
+        if(!_playerData._canPlayerInstall || !IsOwner) return;
         
-        BombEffect();
+        PlayerBombMotion();
         InstallBombRpc();
     }
     
-    // 폭탄에 폭탄이 있다면 놓기 불가 아직 구현 전임
+   /// <summary>
+   /// 폭탄 생성 및 그리드에 위치 업데이트
+   /// </summary>
     [Rpc(SendTo.ClientsAndHost)]
     private void InstallBombRpc()
     {
+        //------ 폭탄에 폭탄이 있다면 놓기 불가 아직 구현 전임
         Vector3 bombPos = GridManager.Instance.CellToWorld(_currentPlayerGridPos);
         GameObject tempBomb = Instantiate(_bomb, bombPos, Quaternion.identity);
         
@@ -148,16 +159,16 @@ public class PlayerController : NetworkBehaviour
         temp._bombPawer = _playerData._playerBombPawer;
         temp._makerPlayer = _client;
         
-        // 그리드에 위치값 업데이트
-        GridManager.Instance.AddCell(tempBomb, _currentPlayerGridPos);
+        /*// 그리드에 위치값 업데이트
+        GridManager.Instance.AddCell(tempBomb, _currentPlayerGridPos);*/
         
         if(!IsOwner) return;
         _playerData._playerBombCount--;
     }
     
-    private void BombEffect()
+    private void PlayerBombMotion()
     {
         if(!IsOwner) return;
-        // 폭탄 설치 동작 애니메이션 + 효과음 재생
+        // ------폭탄 설치 동작 애니메이션 + 효과음 재생
     }
 }

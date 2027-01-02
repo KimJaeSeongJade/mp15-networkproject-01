@@ -37,6 +37,7 @@ public class PlayerData : NetworkBehaviour
 
    private void CheckPlayerInstall()
    {
+      if(!IsOwner) return;
       // 설치 폭탄 수량 확인 / 생존 상태 / 위치 상태 / 빈손인지 체크함.
       if (_playerBombCount > 0 && _playerLife.State == LifeState.Normal && _carryState.State == CarryState.Grounded && _playerHand.IsEmpty)
       {
@@ -47,6 +48,4 @@ public class PlayerData : NetworkBehaviour
          _canPlayerInstall = false;
       }
    }
-   
-   
 }
